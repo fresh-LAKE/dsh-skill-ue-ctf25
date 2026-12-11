@@ -1,0 +1,21 @@
+{
+  "format": "cf-cnc-v25-event-recipe/1",
+  "events": [
+    {
+      "conditions": [
+        {"template": "flag_on", "object": "无限跳", "edit": {"flag_index": 0}},
+        {"template": "key_repeat", "edit": {"input_mask": 16}},
+        {"template": "cmp_value_53", "object": "Mario", "edit": {"variable_index": 1000, "operator": "<>", "value": -1}},
+        {"template": "cmp_value_53", "object": "Mario", "edit": {"variable_index": 100, "operator": "=", "value": 1}},
+        {"template": "cmp_value_50", "object": "Mario", "edit": {"variable_index": 42, "operator": "=", "value": 0}},
+        {"template": "cmp_value_50", "object": "Mario", "edit": {"variable_index": 39, "operator": "=", "value": 0}},
+        {"template": "cmp_value_50", "object": "Mario", "edit": {"variable_index": 40, "operator": "=", "value": 0}}
+      ],
+      "actions": [
+        {"template": "mario_jump_ground", "object": "Mario"},
+        {"template": "mario_an_set", "object": "Mario"},
+        {"template": "play_mario_jump"}
+      ]
+    }
+  ]
+}

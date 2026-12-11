@@ -1,12 +1,13 @@
 param(
     [ValidateSet('Export','Import')][string]$Mode = 'Export',
     [string]$Path = "$PSScriptRoot\ctf-clipboard.json",
-    [string[]]$FormatName
+    [string[]]$FormatName,
+    [string]$OutputDirectory = $PSScriptRoot
 )
 $ErrorActionPreference = 'Stop'
 if ($Mode -eq 'Export') {
     $timestamp = Get-Date -Format 'yyyy-MM-dd_HH-mm-ss-fff'
-    $Path = Join-Path $PSScriptRoot "ctf-clipboard-$timestamp.json"
+    $Path = Join-Path (Resolve-Path -LiteralPath $OutputDirectory) "ctf-clipboard-$timestamp.json"
 }
 Add-Type -TypeDefinition @'
 using System;

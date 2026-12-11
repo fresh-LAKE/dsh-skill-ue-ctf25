@@ -16,7 +16,7 @@ def load(path):
     data = path.read_bytes()
     if data.startswith(b"KLBEDAEH"):
         return data
-    doc = json.loads(data.decode("utf-8-sig"))
+    doc = json.loads(data)
     formats = doc["Formats"]
     require(isinstance(formats, list), "Formats must be an array")
     for entry in formats:

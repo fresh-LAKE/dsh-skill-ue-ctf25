@@ -12,7 +12,7 @@
     from ctf_events import Package, template, Obj
     pkg = Package.load(path); pkg.describe()
     rec = template("mario_jump_ground")          # 已做指纹校验
-    # 修改现有包，或参考 example_infinite_jump.py 构造 Package / new_event。
+    # 修改现有包，再序列化。
     out = pkg.to_bytes()
 """
 from __future__ import annotations
@@ -26,7 +26,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-REF = HERE.parent / "references" / "original-code"
+REF = HERE.parent / "references"
+CATALOG = REF / "record-templates.json"
 
 # 所有样本里逐字节相同的 62 字节 TYAL 负载
 TYAL = bytes.fromhex(
@@ -35,47 +36,24 @@ TYAL = bytes.fromhex(
 )
 assert len(TYAL) == 62
 
-GROUP_IDS = {
-    0: "Instance", 1: "Gravity", 2: "Movable", 3: "Solid", 4: "Platform",
-    5: "Water", 6: "MarioAni", 7: "Enemy", 8: "Shell", 9: "HardShell",
-    10: "EnemyTurn", 11: "Lava", 12: "PowerUp", 13: "MovingBlock",
-    16: "Block", 17: "AutoPlace",
-}
-
 COND_NAMES = {
+    (-6, -1): "Upon pressing a key",
     (-1, -1): "Always", (-1, -25): "NOT", (-1, -16): "On loop", (-1, -6): "Run this event once",
     (-1, -10): "Group header", (-1, -9): "Comment", (-1, -42): "Blank/unknown (-1,-42)",
     (2, -41): "ForEach", (2, -27): "Compare alterable value",
+    (2, -17): "Compare X position to a value", (2, -16): "Compare Y position to a value",
     (2, -25): "Flag is on", (2, -24): "Flag is off", (2, -4): "Is overlapping",
     (-7, -6): "Repeat while Player 1 pressed", (-7, -4): "Player 1 pressed (trigger)",
 }
 ACT_NAMES = {
+    (2, 26): "Make invisible", (2, 27): "Reappear",
     (2, 31): "Set alterable value", (2, 32): "Add to alterable value",
-    (-2, 0): "Play sample", (-5, 0): "Create object", (2, 35): "Set flag on",
+    (2, 49): "Set alterable string",
+    (-1, 14): "Start loop", (2, 76): "Start ForEach",
+    (-2, 0): "Play sample", (-5, 0): "Create object", (2, 35): "Set flag on", (2, 36): "Set flag off",
+    (2, 37): "Toggle flag",
     (-1, 0): "No action",
 }
-
-# 模板来源：名称 -> (样本文件, 事件序号, "C"/"A", 该方向第几条)
-PROVENANCE = {
-    "flag_on": ("process-start.json", 2, "C", 0),
-    "flag_off": ("lavaball-track-init.json", 0, "C", 0),
-    "set_flag_on": ("lavaball-track-init.json", 0, "A", 12),
-    "cmp_value_50": ("mario-movement.json", 161, "C", 2),
-    "cmp_value_53": ("mario-movement.json", 161, "C", 0),
-    "key_repeat": ("mario-movement.json", 161, "C", 3),
-    "key_press": ("mario-animation.json", 23, "C", 0),
-    "set_value_50": ("mario-movement.json", 160, "A", 0),
-    "mario_jump_ground": ("mario-movement.json", 167, "A", 0),
-    "mario_an_set": ("mario-movement.json", 166, "A", 1),
-    "play_mario_jump": ("mario-movement.json", 167, "A", 1),
-    "overlap_group": ("mario-movement.json", 169, "C", 0),
-}
-
-# 指纹：模板必须/禁止包含的字节串
-FINGERPRINTS = {
-    "mario_jump_ground": (b"\x67\x00\x00\x00", b"\x69\x00\x00\x00"),
-}
-
 
 def require(ok, msg):
     if not ok:
@@ -200,13 +178,14 @@ class Obj:
 
 class Package:
     def __init__(self, version, field12, events, objects, tail,
-                 prefix=None, gap=b""):
+                 prefix=None, gap=b"", has_object_table=True):
         self.version = version      # bytes 8..12
         self.field12 = field12
         self.events = events
         self.objects = objects
         self.tail = tail            # 从 TYAL 到 !DNE 的原始字节
         self.prefix = prefix if prefix is not None else b"SMER" + struct.pack("<I", 0)
+        self.has_object_table = has_object_table
         self.gap = gap              # SJBO 之后、TYAL 之前的附加块（如 SPRG）
 
     # ---- load
@@ -255,6 +234,12 @@ class Package:
             off += size
         else:
             raise ValueError("missing event stream terminator")
+        if data[end:end + 4] == b"TYAL":
+            require(end + 8 <= len(data) - 4 and
+                    end + 8 + struct.unpack_from("<I", data, end + 4)[0] == len(data) - 4,
+                    "invalid TYAL length")
+            return cls(data[8:12], struct.unpack_from("<I", data, 12)[0], events, [],
+                       data[end:], prefix=b"", has_object_table=False)
         objects, prefix, gap, tail = cls._parse_meta(data, end)
         return cls(data[8:12], struct.unpack_from("<I", data, 12)[0], events, objects, tail, prefix, gap)
 
@@ -309,7 +294,8 @@ class Package:
         out = bytearray(b"KLBEDAEH" + self.version + struct.pack("<I", self.field12))
         out += b"STVE" + struct.pack("<I", len(stream)) + stream
         out += self.prefix
-        out += b"SJBO" + struct.pack("<I", len(self.objects))
+        if self.has_object_table or self.objects:
+            out += b"SJBO" + struct.pack("<I", len(self.objects))
         out += b"".join(o.to_bytes() for o in self.objects)
         out += self.gap
         out += self.tail
@@ -377,7 +363,7 @@ def read_payload(path):
     data = Path(path).read_bytes()
     if data.startswith(b"KLBEDAEH"):
         return data
-    doc = json.loads(data.decode("utf-8-sig"))
+    doc = json.loads(data)
     formats = doc["Formats"]
     require(isinstance(formats, list), "Formats must be an array")
     events = []
@@ -508,19 +494,34 @@ def diff_events(pkg_a, ei_a, pkg_b, ei_b):
     return "\n".join(lines)
 
 
-def template(name):
-    """返回 PROVENANCE 中记录的记录副本（已做指纹检查）。"""
-    require(name in PROVENANCE, f"unknown template {name}")
-    fname, ev_index, kind, index = PROVENANCE[name]
-    pkg = Package.load(REF / fname)
-    ev = pkg.events[ev_index]
-    rec = (ev.conds if kind == "C" else ev.acts)[index]
-    data = rec.to_bytes()
-    if name in FINGERPRINTS:
-        must, must_not = FINGERPRINTS[name]
+def load_catalog(extra=None):
+    catalog = json.loads(CATALOG.read_bytes())
+    if extra is not None:
+        additions = json.loads(Path(extra).read_bytes())
+        require(isinstance(additions, dict), "extra template catalog must be an object")
+        require(not catalog.keys() & additions.keys(), "extra catalog cannot replace common templates")
+        catalog.update(additions)
+    return catalog
+
+
+def template(name, catalog=None):
+    """Build a fresh record from a source-derived, self-contained template."""
+    catalog = load_catalog() if catalog is None else catalog
+    require(name in catalog, f"unknown template {name}")
+    entry = catalog[name]
+    kind = entry["source"][2]
+    header = bytes.fromhex(entry["header"])
+    params = [Param(param_type, bytes.fromhex(body)) for param_type, body in entry["params"]]
+    require(kind in ("C", "A") and len(header) == (16 if kind == "C" else 14),
+            f"{name}: invalid record header")
+    rec = Rec(kind == "C", bytearray(header), params)
+    data = header + b"".join(p.to_bytes() for p in params)
+    require(rec.to_bytes() == data, f"{name}: invalid template lengths or parameter count")
+    if "fingerprint" in entry:
+        must, must_not = map(bytes.fromhex, entry["fingerprint"])
         require(must in data, f"{name}: missing fingerprint {must.hex()}")
         require(must_not not in data, f"{name}: contains forbidden bytes {must_not.hex()}")
-    return Rec(rec.is_cond, bytearray(rec.header), [Param(p.type, p.body) for p in rec.params])
+    return rec
 
 
 def new_event(conds, acts, depth=0, flags=0, event_id=1, prev=0):
@@ -576,7 +577,14 @@ def main(argv):
         return 0 if not errs else 1
     elif cmd == "selftest":
         bad = 0
-        for path in sorted(REF.glob("*.json")):
+        inputs = [Path(arg) for arg in argv[2:]] or [REF / "verification-samples/rounding-expressions.json"]
+        samples = []
+        for path in inputs:
+            if path.is_dir():
+                samples.extend(sorted(p for p in path.iterdir() if p.suffix in (".json", ".bin")))
+            else:
+                samples.append(path)
+        for path in samples:
             try:
                 pkg = Package.load(path)
                 same = pkg.to_bytes() == read_payload(path)
@@ -589,17 +597,20 @@ def main(argv):
                 continue
             print(f"{'ok  ' if same else 'DIFF'} {path.name}")
             bad += 0 if same else 1
-        for name in sorted(PROVENANCE):
+        catalog = load_catalog()
+        for name in sorted(catalog):
             try:
-                rec = template(name)
+                template(name, catalog)
             except Exception as exc:  # noqa: BLE001
                 print(f"FAIL template {name}: {exc}")
                 bad += 1
         print("PASS" if not bad else f"{bad} failure(s)")
         return 0 if not bad else 1
     elif cmd == "templates":
-        for name, (f, ev, k, i) in sorted(PROVENANCE.items()):
-            rec = template(name)
+        catalog = load_catalog()
+        for name, entry in sorted(catalog.items()):
+            f, ev, k, i = entry["source"]
+            rec = template(name, catalog)
             print(f"{name:20s} <- {f} #{ev} {k}{i}  ({rec.type},{rec.op}) {rec.to_bytes().hex()[:48]}")
     elif cmd == "find":
         args = argv[2:]

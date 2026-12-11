@@ -1,0 +1,900 @@
+{
+  "format": "cf-cnc-v25-event-ir/1",
+  "source_sha256": "a24191c7dcd32e1a0e0af5b7a522a8f23f2bf4d0fcb92e66d8d08c363b815b38",
+  "event_count": 15,
+  "objects": [
+    {
+      "id": 0,
+      "name": "Mario",
+      "qualifier": null
+    },
+    {
+      "id": 1,
+      "name": "Gravity Default Settings",
+      "qualifier": null
+    }
+  ],
+  "events": [
+    {
+      "index": 0,
+      "depth": 0,
+      "child": false,
+      "conditions": [
+        {
+          "index": 0,
+          "name": "ForEach",
+          "object_type": 2,
+          "opcode": -41,
+          "object_id": 0,
+          "object": "Mario",
+          "negated": false,
+          "params": [
+            {
+              "type": 45,
+              "bytes": 22
+            }
+          ],
+          "edit": {
+            "loop_name": "init"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "name": "No action",
+          "object_type": -1,
+          "opcode": 0,
+          "object_id": 0,
+          "object": null,
+          "negated": false,
+          "params": [],
+          "edit": {}
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "depth": 1,
+      "child": true,
+      "conditions": [
+        {
+          "index": 0,
+          "name": "Comment",
+          "object_type": -1,
+          "opcode": -9,
+          "object_id": 0,
+          "object": null,
+          "negated": false,
+          "params": [
+            {
+              "type": 37,
+              "bytes": 176
+            }
+          ],
+          "edit": {}
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "name": "No action",
+          "object_type": -1,
+          "opcode": 0,
+          "object_id": 0,
+          "object": null,
+          "negated": false,
+          "params": [],
+          "edit": {}
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "depth": 1,
+      "child": true,
+      "conditions": [
+        {
+          "index": 0,
+          "name": "Always",
+          "object_type": -1,
+          "opcode": -1,
+          "object_id": 0,
+          "object": null,
+          "negated": false,
+          "params": [],
+          "edit": {}
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "name": "Set alterable value",
+          "object_type": 2,
+          "opcode": 31,
+          "object_id": 0,
+          "object": "Mario",
+          "negated": false,
+          "params": [
+            {
+              "type": 53,
+              "bytes": 16
+            },
+            {
+              "type": 22,
+              "bytes": 16
+            }
+          ],
+          "edit": {
+            "variable_index": 1002,
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "depth": 1,
+      "child": true,
+      "conditions": [
+        {
+          "index": 0,
+          "name": "Comment",
+          "object_type": -1,
+          "opcode": -9,
+          "object_id": 0,
+          "object": null,
+          "negated": false,
+          "params": [
+            {
+              "type": 37,
+              "bytes": 176
+            }
+          ],
+          "edit": {}
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "name": "No action",
+          "object_type": -1,
+          "opcode": 0,
+          "object_id": 0,
+          "object": null,
+          "negated": false,
+          "params": [],
+          "edit": {}
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "depth": 1,
+      "child": true,
+      "conditions": [
+        {
+          "index": 0,
+          "name": "Always",
+          "object_type": -1,
+          "opcode": -1,
+          "object_id": 0,
+          "object": null,
+          "negated": false,
+          "params": [],
+          "edit": {}
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "name": "Set alterable value",
+          "object_type": 2,
+          "opcode": 31,
+          "object_id": 0,
+          "object": "Mario",
+          "negated": false,
+          "params": [
+            {
+              "type": 53,
+              "bytes": 16
+            },
+            {
+              "type": 22,
+              "bytes": 18
+            }
+          ],
+          "edit": {
+            "variable_index": 102
+          }
+        },
+        {
+          "index": 1,
+          "name": "Set alterable value",
+          "object_type": 2,
+          "opcode": 31,
+          "object_id": 0,
+          "object": "Mario",
+          "negated": false,
+          "params": [
+            {
+              "type": 53,
+              "bytes": 16
+            },
+            {
+              "type": 22,
+              "bytes": 42
+            }
+          ],
+          "edit": {
+            "variable_index": 103
+          }
+        },
+        {
+          "index": 2,
+          "name": "Set alterable value",
+          "object_type": 2,
+          "opcode": 31,
+          "object_id": 0,
+          "object": "Mario",
+          "negated": false,
+          "params": [
+            {
+              "type": 53,
+              "bytes": 16
+            },
+            {
+              "type": 22,
+              "bytes": 42
+            }
+          ],
+          "edit": {
+            "variable_index": 104
+          }
+        },
+        {
+          "index": 3,
+          "name": "Set alterable value",
+          "object_type": 2,
+          "opcode": 31,
+          "object_id": 0,
+          "object": "Mario",
+          "negated": false,
+          "params": [
+            {
+              "type": 53,
+              "bytes": 16
+            },
+            {
+              "type": 22,
+              "bytes": 42
+            }
+          ],
+          "edit": {
+            "variable_index": 105
+          }
+        },
+        {
+          "index": 4,
+          "name": "Set alterable value",
+          "object_type": 2,
+          "opcode": 31,
+          "object_id": 0,
+          "object": "Mario",
+          "negated": false,
+          "params": [
+            {
+              "type": 53,
+              "bytes": 16
+            },
+            {
+              "type": 22,
+              "bytes": 42
+            }
+          ],
+          "edit": {
+            "variable_index": 106
+          }
+        },
+        {
+          "index": 5,
+          "name": "Set alterable value",
+          "object_type": 2,
+          "opcode": 31,
+          "object_id": 0,
+          "object": "Mario",
+          "negated": false,
+          "params": [
+            {
+              "type": 53,
+              "bytes": 16
+            },
+            {
+              "type": 22,
+              "bytes": 18
+            }
+          ],
+          "edit": {
+            "variable_index": 107
+          }
+        },
+        {
+          "index": 6,
+          "name": "Set alterable value",
+          "object_type": 2,
+          "opcode": 31,
+          "object_id": 0,
+          "object": "Mario",
+          "negated": false,
+          "params": [
+            {
+              "type": 53,
+              "bytes": 16
+            },
+            {
+              "type": 22,
+              "bytes": 18
+            }
+          ],
+          "edit": {
+            "variable_index": 108
+          }
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "depth": 1,
+      "child": true,
+      "conditions": [
+        {
+          "index": 0,
+          "name": "Comment",
+          "object_type": -1,
+          "opcode": -9,
+          "object_id": 0,
+          "object": null,
+          "negated": false,
+          "params": [
+            {
+              "type": 37,
+              "bytes": 176
+            }
+          ],
+          "edit": {}
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "name": "No action",
+          "object_type": -1,
+          "opcode": 0,
+          "object_id": 0,
+          "object": null,
+          "negated": false,
+          "params": [],
+          "edit": {}
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "depth": 1,
+      "child": true,
+      "conditions": [
+        {
+          "index": 0,
+          "name": "Always",
+          "object_type": -1,
+          "opcode": -1,
+          "object_id": 0,
+          "object": null,
+          "negated": false,
+          "params": [],
+          "edit": {}
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "name": "Set alterable value",
+          "object_type": 2,
+          "opcode": 31,
+          "object_id": 0,
+          "object": "Mario",
+          "negated": false,
+          "params": [
+            {
+              "type": 53,
+              "bytes": 16
+            },
+            {
+              "type": 22,
+              "bytes": 16
+            }
+          ],
+          "edit": {
+            "variable_index": 201,
+            "value": 0
+          }
+        },
+        {
+          "index": 1,
+          "name": "Set alterable value",
+          "object_type": 2,
+          "opcode": 31,
+          "object_id": 0,
+          "object": "Mario",
+          "negated": false,
+          "params": [
+            {
+              "type": 53,
+              "bytes": 16
+            },
+            {
+              "type": 22,
+              "bytes": 48
+            }
+          ],
+          "edit": {
+            "variable_index": 202
+          }
+        },
+        {
+          "index": 2,
+          "name": "Set alterable value",
+          "object_type": 2,
+          "opcode": 31,
+          "object_id": 0,
+          "object": "Mario",
+          "negated": false,
+          "params": [
+            {
+              "type": 50,
+              "bytes": 6
+            },
+            {
+              "type": 22,
+              "bytes": 16
+            }
+          ],
+          "edit": {
+            "variable_index": 44,
+            "value": 1
+          }
+        },
+        {
+          "index": 3,
+          "name": "Set alterable value",
+          "object_type": 2,
+          "opcode": 31,
+          "object_id": 0,
+          "object": "Mario",
+          "negated": false,
+          "params": [
+            {
+              "type": 53,
+              "bytes": 16
+            },
+            {
+              "type": 22,
+              "bytes": 16
+            }
+          ],
+          "edit": {
+            "variable_index": 203,
+            "value": 2
+          }
+        },
+        {
+          "index": 4,
+          "name": "Set alterable value",
+          "object_type": 2,
+          "opcode": 31,
+          "object_id": 0,
+          "object": "Mario",
+          "negated": false,
+          "params": [
+            {
+              "type": 53,
+              "bytes": 16
+            },
+            {
+              "type": 22,
+              "bytes": 16
+            }
+          ],
+          "edit": {
+            "variable_index": 205,
+            "value": 6
+          }
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "depth": 1,
+      "child": true,
+      "conditions": [
+        {
+          "index": 0,
+          "name": "Comment",
+          "object_type": -1,
+          "opcode": -9,
+          "object_id": 0,
+          "object": null,
+          "negated": false,
+          "params": [
+            {
+              "type": 37,
+              "bytes": 176
+            }
+          ],
+          "edit": {}
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "name": "No action",
+          "object_type": -1,
+          "opcode": 0,
+          "object_id": 0,
+          "object": null,
+          "negated": false,
+          "params": [],
+          "edit": {}
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "depth": 1,
+      "child": true,
+      "conditions": [
+        {
+          "index": 0,
+          "name": "Always",
+          "object_type": -1,
+          "opcode": -1,
+          "object_id": 0,
+          "object": null,
+          "negated": false,
+          "params": [],
+          "edit": {}
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "name": "Set alterable value",
+          "object_type": 2,
+          "opcode": 31,
+          "object_id": 0,
+          "object": "Mario",
+          "negated": false,
+          "params": [
+            {
+              "type": 53,
+              "bytes": 16
+            },
+            {
+              "type": 22,
+              "bytes": 16
+            }
+          ],
+          "edit": {
+            "variable_index": 699,
+            "value": 1
+          }
+        },
+        {
+          "index": 1,
+          "name": "Set alterable value",
+          "object_type": 2,
+          "opcode": 31,
+          "object_id": 0,
+          "object": "Mario",
+          "negated": false,
+          "params": [
+            {
+              "type": 53,
+              "bytes": 16
+            },
+            {
+              "type": 22,
+              "bytes": 16
+            }
+          ],
+          "edit": {
+            "variable_index": 692,
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "depth": 1,
+      "child": true,
+      "conditions": [
+        {
+          "index": 0,
+          "name": "Blank/unknown (-1,-42)",
+          "object_type": -1,
+          "opcode": -42,
+          "object_id": 0,
+          "object": null,
+          "negated": false,
+          "params": [],
+          "edit": {}
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "name": "No action",
+          "object_type": -1,
+          "opcode": 0,
+          "object_id": 0,
+          "object": null,
+          "negated": false,
+          "params": [],
+          "edit": {}
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "depth": 0,
+      "child": false,
+      "conditions": [
+        {
+          "index": 0,
+          "name": "Comment",
+          "object_type": -1,
+          "opcode": -9,
+          "object_id": 0,
+          "object": null,
+          "negated": false,
+          "params": [
+            {
+              "type": 37,
+              "bytes": 176
+            }
+          ],
+          "edit": {}
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "name": "No action",
+          "object_type": -1,
+          "opcode": 0,
+          "object_id": 0,
+          "object": null,
+          "negated": false,
+          "params": [],
+          "edit": {}
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "depth": 0,
+      "child": false,
+      "conditions": [
+        {
+          "index": 0,
+          "name": "Always",
+          "object_type": -1,
+          "opcode": -1,
+          "object_id": 0,
+          "object": null,
+          "negated": false,
+          "params": [],
+          "edit": {}
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "name": "Set alterable value",
+          "object_type": 2,
+          "opcode": 31,
+          "object_id": 0,
+          "object": "Mario",
+          "negated": false,
+          "params": [
+            {
+              "type": 50,
+              "bytes": 6
+            },
+            {
+              "type": 22,
+              "bytes": 48
+            }
+          ],
+          "edit": {
+            "variable_index": 48
+          }
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "depth": 0,
+      "child": false,
+      "conditions": [
+        {
+          "index": 0,
+          "name": "Compare alterable value",
+          "object_type": 2,
+          "opcode": -27,
+          "object_id": 0,
+          "object": "Mario",
+          "negated": false,
+          "params": [
+            {
+              "type": 50,
+              "bytes": 6
+            },
+            {
+              "type": 23,
+              "bytes": 16
+            }
+          ],
+          "edit": {
+            "variable_index": 48,
+            "operator": "<",
+            "value": 0
+          }
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "name": "Start loop",
+          "object_type": -1,
+          "opcode": 14,
+          "object_id": 0,
+          "object": null,
+          "negated": false,
+          "params": [
+            {
+              "type": 45,
+              "bytes": 56
+            },
+            {
+              "type": 22,
+              "bytes": 16
+            }
+          ],
+          "edit": {
+            "loop_name": "mario_gravity_dir_get",
+            "loop_count": -1
+          }
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "depth": 0,
+      "child": false,
+      "conditions": [
+        {
+          "index": 0,
+          "name": "On loop",
+          "object_type": -1,
+          "opcode": -16,
+          "object_id": 0,
+          "object": null,
+          "negated": false,
+          "params": [
+            {
+              "type": 45,
+              "bytes": 56
+            }
+          ],
+          "edit": {
+            "loop_name": "mario_gravity_dir_get"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "name": "Add to alterable value",
+          "object_type": 2,
+          "opcode": 32,
+          "object_id": 0,
+          "object": "Mario",
+          "negated": false,
+          "params": [
+            {
+              "type": 50,
+              "bytes": 6
+            },
+            {
+              "type": 22,
+              "bytes": 16
+            }
+          ],
+          "edit": {
+            "variable_index": 48,
+            "value": 360
+          }
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "depth": 0,
+      "child": false,
+      "conditions": [
+        {
+          "index": 0,
+          "name": "On loop",
+          "object_type": -1,
+          "opcode": -16,
+          "object_id": 0,
+          "object": null,
+          "negated": false,
+          "params": [
+            {
+              "type": 45,
+              "bytes": 56
+            }
+          ],
+          "edit": {
+            "loop_name": "mario_gravity_dir_get"
+          }
+        },
+        {
+          "index": 1,
+          "name": "Compare alterable value",
+          "object_type": 2,
+          "opcode": -27,
+          "object_id": 0,
+          "object": "Mario",
+          "negated": false,
+          "params": [
+            {
+              "type": 50,
+              "bytes": 6
+            },
+            {
+              "type": 23,
+              "bytes": 16
+            }
+          ],
+          "edit": {
+            "variable_index": 48,
+            "operator": ">=",
+            "value": 0
+          }
+        }
+      ],
+      "actions": [
+        {
+          "index": 0,
+          "name": "Unknown opcode",
+          "object_type": -1,
+          "opcode": 15,
+          "object_id": 0,
+          "object": null,
+          "negated": false,
+          "params": [
+            {
+              "type": 45,
+              "bytes": 56
+            }
+          ],
+          "edit": {}
+        }
+      ]
+    }
+  ]
+}

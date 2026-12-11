@@ -1,0 +1,46 @@
+﻿{
+    "Version":  1,
+    "CapturedAt":  "2026-12-03T17:55:28.8362877+08:00",
+    "Formats":  [
+                    {
+                        "Id":  50184,
+                        "Name":  "CF_CNCV25_EVENTS",
+                        "Storage":  "HGLOBAL",
+                        "Length":  408,
+                        "SHA256":  "ab53e6adb58e6ac383c4f2d96a8e60f363d47131f3d720357fe023ea57e5d9d5",
+                        "Base64":  "S0xCRURBRUgGBAEAMAAAAFNUVkUAAQAAAv8BAQAAAAAAAAEAAQAQAP////8AAAAAIAAAAAAA4AACAB8AAAAAAAAAAgAKADIAAAAAAAAAyAAWAAAA//8wAAYA//8XABIAAAAAAAAABEAAACBA///+/wYAAAACAAYA//8fAAYA//8XABIAAAAAAAAABEAAACBA///+/wYAAAACAAYA//8eAAYA//8XABIAAAAAAAAABEAAACBA///+/wYAAAACAAYA//8oAAYA//8AAAoAAAAAAP///f8GAP//AAAKAAEAAAD///7/BgAAAAIABgD//ykABgD//wAACgAAAAAA///9/wYA//8AAAoAAQAAAP///v8GAAAAAAAAAFNKQk8BAAAAAAAAAAIAAgAGAACAQQBjAHQAaQB2AGUABgAAgFMAcAByAGkAdABlAAEAT0lDMFRZQUw+AAAAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAD//wAAAAAhRE5F"
+                    },
+                    {
+                        "Id":  13,
+                        "Name":  "",
+                        "Storage":  "HGLOBAL",
+                        "Length":  218,
+                        "SHA256":  "c709a55e3b18aa72fac66b85ecc52f01e6a593147677c94c173d7707e5796b3a",
+                        "Base64":  "KgAgAEEAbAB3AGEAeQBzAA0ACgAJAEEAYwB0AGkAdgBlACAAOgAgAFMAZQB0ACAAQQBsAHQAZQByAGEAYgBsAGUAIABWAGEAbAB1AGUAIABBACAAdABvACAAUgBvAHUAbgBkACgAMgAuADUAKQAgACsAIABGAGwAbwBvAHIAKAAyAC4ANQApACAAKwAgAEMAZQBpAGwAKAAyAC4ANQApACAAKwAgAE0AaQBuACgAMAAsACAAMQApACAAKwAgAE0AYQB4ACgAMAAsACAAMQApAA0ACgANAAoAAAA="
+                    },
+                    {
+                        "Id":  16,
+                        "Name":  "",
+                        "Storage":  "HGLOBAL",
+                        "Length":  4,
+                        "SHA256":  "734089e00a5d0f95836fb699ef6b36983b831dbbe80dc20e69a1d70e62d20d7d",
+                        "Base64":  "BAgAAA=="
+                    },
+                    {
+                        "Id":  1,
+                        "Name":  "",
+                        "Storage":  "HGLOBAL",
+                        "Length":  109,
+                        "SHA256":  "1575c7358c7f9e5e2ac6b345f3de2b8852d1f8c606ebcd727f81e9053ece1811",
+                        "Base64":  "KiBBbHdheXMNCglBY3RpdmUgOiBTZXQgQWx0ZXJhYmxlIFZhbHVlIEEgdG8gUm91bmQoMi41KSArIEZsb29yKDIuNSkgKyBDZWlsKDIuNSkgKyBNaW4oMCwgMSkgKyBNYXgoMCwgMSkNCg0KAA=="
+                    },
+                    {
+                        "Id":  7,
+                        "Name":  "",
+                        "Storage":  "HGLOBAL",
+                        "Length":  109,
+                        "SHA256":  "1575c7358c7f9e5e2ac6b345f3de2b8852d1f8c606ebcd727f81e9053ece1811",
+                        "Base64":  "KiBBbHdheXMNCglBY3RpdmUgOiBTZXQgQWx0ZXJhYmxlIFZhbHVlIEEgdG8gUm91bmQoMi41KSArIEZsb29yKDIuNSkgKyBDZWlsKDIuNSkgKyBNaW4oMCwgMSkgKyBNYXgoMCwgMSkNCg0KAA=="
+                    }
+                ]
+}

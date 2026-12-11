@@ -1,28 +1,20 @@
 # UE for Clickteam Fusion 2.5
 
-DeepSeek Harness bundle that ships the `ue-ctf25` skill: Super Mario Ultra Edition
-(UE) event development and verification in Clickteam Fusion 2.5.
-
-The skill is registered through `ctx.skills` and loads on demand, either by the
-model or through the skill row in the Web UI. Its instructions document UE
-Behavior APIs, object qualifiers, the binary event clipboard, and the fixed
-verification workflow. `assets/ue-ctf25` is the original plugin's skill tree,
-extended with local binary-event tooling while retaining its relative links and
-original reference captures.
-
-## Contents
+This DeepSeek Harness bundle registers two skills through `ctx.skills`. Both
+load on demand in the Web UI or through the model.
 
 | Path | Purpose |
 |---|---|
-| `assets/ue-ctf25/SKILL.md` | Skill body and constraints |
-| `assets/ue-ctf25/references/` | UE manual, API notes, event captures, samples |
-| `assets/ue-ctf25/scripts/` | `ClipboardBridge.ps1`, `verify_events.py` |
+| [ctf25-events](assets/ctf25-events/SKILL.md) | Fusion 2.5 event and object-property JSON, templates, clipboard transport, and validation |
+| [ue-ctf25](assets/ue-ctf25/SKILL.md) | Super Mario Ultra Edition engine rules, manual, original captures, and UE templates |
 
-## Limits
+The general skill works on its own. For UE work, use both skills and load
+the UE catalog when a recipe needs its movement or sound records.
 
-The plugin does not modify Fusion. Generated event data must still be pasted
-into Fusion and verified there; the bundled verifier only checks structure and
-references locally. UE here means Super Mario Ultra Edition, not Unreal Engine.
+Use [event JSON](assets/ctf25-events/references/event-ir.md) to edit or generate
+events, and [object properties](assets/ctf25-events/references/object-properties.md)
+to edit initial values, strings, or flags. The [UE examples](assets/ue-ctf25/examples/README.md)
+include recipes and target-project checks.
 
 ## Development
 

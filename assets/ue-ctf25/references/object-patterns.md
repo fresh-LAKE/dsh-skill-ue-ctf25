@@ -1,6 +1,6 @@
 # Enemy and animation patterns
 
-Read the named files in [original-code](source-index.md) for the complete predicates, qualifiers, flags and actions.
+Use the example that matches the requested behavior. The [source index](source-index.md#object-source-snapshots) links its complete event text and JSON view.
 
 ## Goomba
 

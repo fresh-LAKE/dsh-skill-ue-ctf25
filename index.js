@@ -1,11 +1,6 @@
 /**
- * Ships the "UE for Clickteam Fusion 2.5" skill as a DeepSeek Harness skill
- * provider.
- *
- * `assets/ue-ctf25` is the original Codex plugin's `skills/ue-ctf25` tree,
- * unmodified: `SKILL.md`, `references/`, and `scripts/`. The candidate's
- * `resourceBase` is that directory, so the relative links inside the
- * instructions resolve without rewriting the skill body.
+ * Ships the general Fusion event skill and the UE engine skill through one
+ * DeepSeek Harness provider. Each candidate has its own resource directory.
  */
 
 import { readFile } from 'node:fs/promises'
@@ -19,8 +14,7 @@ const PROVIDER = 'ue-ctf25'
  * (`.dsh/skills`, `.agents/skills`) still outranks this one.
  */
 const RANK = 600
-/** Skill directory name inside `assets/`. */
-const ASSET_SKILL = 'ue-ctf25'
+const ASSET_SKILLS = ['ctf25-events', 'ue-ctf25']
 /** Public skill-name grammar. */
 const SKILL_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
@@ -30,47 +24,50 @@ export const name = 'skill-ue-ctf25'
 export const inject = ['skills']
 
 /**
- * Register the `ue-ctf25` skill.
+ * Register both bundled skills.
  * @param ctx - context carrying `ctx.skills`.
  * @param config - optional `assetRoot` override; defaults to the packaged assets.
  */
 export function apply(ctx, config = {}) {
   const assetRoot = config.assetRoot ?? fileURLToPath(new URL('./assets/', import.meta.url))
   if (!isAbsolute(assetRoot)) throw new Error('skill-ue-ctf25: assetRoot must be an absolute directory')
-  const directory = join(assetRoot, ASSET_SKILL)
-  const skillFile = join(directory, 'SKILL.md')
+  const entries = new Map(ASSET_SKILLS.map((name) => {
+    const directory = join(assetRoot, name)
+    const path = join(directory, 'SKILL.md')
+    return [path, { name, directory, path }]
+  }))
   const reported = new Map()
 
   /** Missing or invalid skill files stay unavailable until the file changes. */
-  function failed(error, persistent) {
+  function failed(entry, error, persistent) {
     const failure = String(error)
-    if (reported.get(skillFile) !== failure) {
-      reported.set(skillFile, failure)
-      ctx.logger.warn(`skill-ue-ctf25: "${ASSET_SKILL}" is unavailable: ${failure}`)
+    if (reported.get(entry.path) !== failure) {
+      reported.set(entry.path, failure)
+      ctx.logger.warn(`skill-ue-ctf25: "${entry.name}" is unavailable: ${failure}`)
     }
     return { kind: 'failed', error, persistent }
   }
 
-  async function readSkill(signal) {
+  async function readSkill(entry, signal) {
     let raw
     try {
-      raw = await readFile(skillFile, { encoding: 'utf8', signal })
+      raw = await readFile(entry.path, { encoding: 'utf8', signal })
     } catch (error) {
       if (signal?.aborted === true) throw error
       const code = error instanceof Error && 'code' in error ? error.code : undefined
-      return failed(error, code === 'ENOENT' || code === 'ENOTDIR')
+      return failed(entry, error, code === 'ENOENT' || code === 'ENOTDIR')
     }
     try {
-      const skill = parseSkill(raw, skillFile)
-      reported.delete(skillFile)
+      const skill = parseSkill(raw, entry.path)
+      reported.delete(entry.path)
       return { kind: 'loaded', skill }
     } catch (error) {
-      return failed(error, true)
+      return failed(entry, error, true)
     }
   }
 
   /** Summary fields shared by the catalog candidate and the loaded definition. */
-  function summary(skill) {
+  function summary(entry, skill) {
     return {
       name: skill.name,
       description: skill.description,
@@ -78,26 +75,33 @@ export function apply(ctx, config = {}) {
       invocation: skill.invocation,
       provider: PROVIDER,
       source: 'bundled',
-      resourceBase: { kind: 'directory', path: directory.split(sep).join('/') },
-      path: skillFile,
+      resourceBase: { kind: 'directory', path: entry.directory.split(sep).join('/') },
+      path: entry.path,
     }
   }
 
   ctx.skills.registerProvider((control) => ({
     name: PROVIDER,
     async list(options) {
-      const read = await readSkill(options.signal)
-      if (read.kind === 'failed') return { candidates: [], complete: read.persistent }
-      return { candidates: [{ ...summary(read.skill), rank: RANK, locator: skillFile }], complete: true }
+      const results = await Promise.all([...entries.values()].map(async (entry) => ({
+        entry, read: await readSkill(entry, options.signal),
+      })))
+      return {
+        candidates: results.filter(({ read }) => read.kind === 'loaded')
+          .map(({ entry, read }) => ({ ...summary(entry, read.skill), rank: RANK, locator: entry.path })),
+        complete: results.every(({ read }) => read.kind === 'loaded' || read.persistent),
+      }
     },
-    async get(_candidate, options) {
-      const read = await readSkill(options.signal)
+    async get(candidate, options) {
+      const entry = entries.get(candidate.locator)
+      if (entry === undefined) return undefined
+      const read = await readSkill(entry, options.signal)
       if (read.kind === 'failed') {
         if (!read.persistent) throw read.error
         control.invalidate()
         return undefined
       }
-      return { ...summary(read.skill), content: read.skill.content }
+      return { ...summary(entry, read.skill), content: read.skill.content }
     },
   }))
 }

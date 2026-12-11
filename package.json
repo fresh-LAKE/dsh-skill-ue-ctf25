@@ -2,7 +2,7 @@
   "name": "@local/ue-ctf25-skill",
   "version": "1.0.0",
   "private": true,
-  "description": "Super Mario Ultra Edition (Clickteam Fusion 2.5) event development skill for DeepSeek Harness",
+  "description": "General Clickteam Fusion 2.5 event tools and Super Mario Ultra Edition engine guidance for DeepSeek Harness",
   "type": "module",
   "exports": {
     ".": "./index.js",

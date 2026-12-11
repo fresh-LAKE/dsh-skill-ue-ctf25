@@ -1,0 +1,432 @@
+{
+  "always": {
+    "source": [
+      "validated-mario-bw1.json",
+      0,
+      "C",
+      0
+    ],
+    "header": "1000ffffffff00000000200000000000",
+    "params": []
+  },
+  "run_once": {
+    "source": [
+      "mario-animation.json",
+      9,
+      "C",
+      0
+    ],
+    "header": "1000fffffaff00000000200000000000",
+    "params": []
+  },
+  "on_loop": {
+    "source": [
+      "mario-movement.json",
+      0,
+      "C",
+      0
+    ],
+    "header": "3800fffff0ff00000000000001000000",
+    "params": [
+      [
+        45,
+        "0000ffff03001e006600720061006d0065005f0073007400610072007400000000000000"
+      ]
+    ]
+  },
+  "on_foreach": {
+    "source": [
+      "goomba-init.json",
+      0,
+      "C",
+      0
+    ],
+    "header": "2a000200d7ff00000000000001000000",
+    "params": [
+      [
+        45,
+        "0000ffff0300100069006e0069007400000000000000"
+      ]
+    ]
+  },
+  "start_loop": {
+    "source": [
+      "process-start.json",
+      12,
+      "A",
+      0
+    ],
+    "header": "4a00ffff0e000000000000000200",
+    "params": [
+      [
+        45,
+        "0000ffff03001e006600720061006d0065005f0073007400610072007400000000000000"
+      ],
+      [
+        22,
+        "0000ffff00000a000100000000000000"
+      ]
+    ]
+  },
+  "start_foreach": {
+    "source": [
+      "mario-movement.json",
+      4,
+      "A",
+      0
+    ],
+    "header": "280002004c000000000000000100",
+    "params": [
+      [
+        45,
+        "0000ffff0300100069006e0069007400000000000000"
+      ]
+    ]
+  },
+  "add_value_50": {
+    "source": [
+      "mario-animation.json",
+      25,
+      "A",
+      0
+    ],
+    "header": "2c00020020000000000000000200",
+    "params": [
+      [
+        50,
+        "1d0000000000"
+      ],
+      [
+        22,
+        "0000ffff00000a000100000000000000"
+      ]
+    ]
+  },
+  "not_overlap_group": {
+    "source": [
+      "mario-movement.json",
+      167,
+      "C",
+      0
+    ],
+    "header": "1c000200fcff00000000200101000000",
+    "params": [
+      [
+        1,
+        "0000020002000000"
+      ]
+    ]
+  },
+  "flag_on": {
+    "source": [
+      "process-start.json",
+      2,
+      "C",
+      0
+    ],
+    "header": "36000200e7ff00000000200001000000",
+    "params": [
+      [
+        22,
+        "0000ffff00000a000000000000000000000000000000000000000000000000000000"
+      ]
+    ],
+    "aliases": [
+      "标志已开启",
+      "flag已开启",
+      "判断标志开启"
+    ]
+  },
+  "flag_off": {
+    "source": [
+      "lavaball-track-init.json",
+      0,
+      "C",
+      0
+    ],
+    "header": "36000200e8ff00000000200001000000",
+    "params": [
+      [
+        22,
+        "0000ffff00000a001400000000000000000000000000000000000000000000000000"
+      ]
+    ],
+    "aliases": [
+      "标志已关闭",
+      "flag已关闭",
+      "判断标志关闭"
+    ]
+  },
+  "set_flag_on": {
+    "source": [
+      "lavaball-track-init.json",
+      0,
+      "A",
+      12
+    ],
+    "header": "3400020023000000000000000100",
+    "params": [
+      [
+        22,
+        "0000ffff00000a001400000000000000000000000000000000000000000000000000"
+      ]
+    ],
+    "aliases": [
+      "开启标志",
+      "开启flag",
+      "Set On"
+    ]
+  },
+  "cmp_value_50": {
+    "source": [
+      "mario-movement.json",
+      161,
+      "C",
+      2
+    ],
+    "header": "2e000200e5ff00000000200002000000",
+    "params": [
+      [
+        50,
+        "2a0000000000"
+      ],
+      [
+        23,
+        "0000ffff00000a000000000000000000"
+      ]
+    ]
+  },
+  "cmp_value_53": {
+    "source": [
+      "mario-movement.json",
+      161,
+      "C",
+      0
+    ],
+    "header": "38000200e5ff00000000200002000000",
+    "params": [
+      [
+        53,
+        "0000ffff00000a00e803000000000000"
+      ],
+      [
+        23,
+        "0100ffff00000a00ffffffff00000000"
+      ]
+    ]
+  },
+  "key_repeat": {
+    "source": [
+      "mario-movement.json",
+      161,
+      "C",
+      3
+    ],
+    "header": "1800f9fffaff00000000200001000000",
+    "params": [
+      [
+        17,
+        "10000000"
+      ]
+    ]
+  },
+  "key_press": {
+    "source": [
+      "mario-animation.json",
+      23,
+      "C",
+      0
+    ],
+    "header": "1800f9fffcff00000000000001000000",
+    "params": [
+      [
+        17,
+        "10000000"
+      ]
+    ]
+  },
+  "set_value_50": {
+    "source": [
+      "mario-movement.json",
+      160,
+      "A",
+      0
+    ],
+    "header": "2c0002001f000000000000000200",
+    "params": [
+      [
+        50,
+        "270000000000"
+      ],
+      [
+        22,
+        "0000ffff00000a000000000000000000"
+      ]
+    ]
+  },
+  "overlap_group": {
+    "source": [
+      "mario-movement.json",
+      169,
+      "C",
+      0
+    ],
+    "header": "1c000200fcff00000000200001000000",
+    "params": [
+      [
+        1,
+        "0000020002000000"
+      ]
+    ]
+  },
+  "set_string_61": {
+    "source": [
+      "calculation-expressions.json",
+      0,
+      "A",
+      1
+    ],
+    "header": "1c01020031000000000000000200",
+    "params": [
+      [
+        61,
+        "000000000000"
+      ],
+      [
+        45,
+        "0000ffff13000600ffff03001200310032003300340035000000fffffdff0600ffff00000a0001000000fffffeff0600000002000600ffff15000600ffff03001200310032003300340035000000fffffdff0600ffff00000a0002000000fffffdff0600ffff00000a0003000000fffffeff0600000002000600ffff14000600ffff03001200310032003300340035000000fffffdff0600ffff00000a0001000000fffffeff0600000002000600ffff04000600ffff16000600ffff03000e003100320033000000fffffeff0600fffffeff0600000002000600ffff04000600ffff05000600ffff03000a0031000000fffffeff0600fffffeff060000000000"
+      ]
+    ]
+  },
+  "set_flag_off": {
+    "source": [
+      "ctf-clipboard-2026-11-23_15-24-55-007.json",
+      3,
+      "A",
+      0
+    ],
+    "header": "2400020024000000000000000100",
+    "params": [
+      [
+        22,
+        "0000ffff00000a0002000000000000000000"
+      ]
+    ],
+    "aliases": [
+      "关闭标志",
+      "关闭flag",
+      "Set Off"
+    ]
+  },
+  "keyboard_press": {
+    "source": [
+      "ctf-clipboard-2026-12-10_16-28-48-044.json",
+      0,
+      "C",
+      0
+    ],
+    "header": "1800faffffff00000000200001000000",
+    "params": [
+      [
+        14,
+        "55000000"
+      ]
+    ],
+    "aliases": [
+      "按下某个键",
+      "按下键盘按键",
+      "upon pressing"
+    ]
+  },
+  "toggle_flag": {
+    "source": [
+      "ctf-clipboard-2026-12-10_16-39-40-831.json",
+      0,
+      "A",
+      0
+    ],
+    "header": "3400020025000000000000000100",
+    "params": [
+      [
+        22,
+        "0000ffff00000a000000000000000000000000000000000000000000000000000000"
+      ]
+    ],
+    "aliases": [
+      "切换标志",
+      "反转标志",
+      "切换flag",
+      "反转flag"
+    ]
+  },
+  "make_invisible": {
+    "source": [
+      "ctf-clipboard-2026-12-10_18-53-39-878.json",
+      0,
+      "A",
+      0
+    ],
+    "header": "0e0002001a000000000000000000",
+    "params": [],
+    "aliases": [
+      "隐藏",
+      "隐藏物件",
+      "hide"
+    ]
+  },
+  "reappear": {
+    "source": [
+      "ctf-clipboard-2026-12-10_18-53-39-878.json",
+      1,
+      "A",
+      0
+    ],
+    "header": "0e0002001b000000000000000000",
+    "params": [],
+    "aliases": [
+      "重新显示",
+      "显示物件",
+      "show"
+    ]
+  },
+  "cmp_x_position": {
+    "source": [
+      "process-start.clipboard",
+      709,
+      "C",
+      2
+    ],
+    "header": "24000200efff05000000200001000000",
+    "params": [
+      [
+        23,
+        "0200ffff00000a0000ffffff00000000"
+      ]
+    ],
+    "aliases": [
+      "比较X位置",
+      "X坐标比较",
+      "Compare X coordinate"
+    ]
+  },
+  "cmp_y_position": {
+    "source": [
+      "lake-ai-shell-flight-debug.json",
+      455,
+      "C",
+      1
+    ],
+    "header": "24000200f0ff0d000000200001000000",
+    "params": [
+      [
+        23,
+        "0300ffff00000a003f01000000000000"
+      ]
+    ],
+    "aliases": [
+      "比较Y位置",
+      "Y坐标比较",
+      "Compare Y coordinate"
+    ]
+  }
+}

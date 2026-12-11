@@ -1,0 +1,13 @@
+{
+  "format": "cf-cnc-v25-event-recipe/1",
+  "events": [
+    {
+      "conditions": [
+        {"template": "flag_on", "object": "Mario", "edit": {"flag_index": 2}}
+      ],
+      "actions": [
+        {"template": "set_value_50", "object": "Mario", "edit": {"variable_index": 45, "value": 72}}
+      ]
+    }
+  ]
+}
